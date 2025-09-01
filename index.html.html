@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة دعاء للمريض - محمود ياسر الشمندي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .patient-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto 20px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #666;
+        }
+
+        .patient-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .verse-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+        }
+
+        .verse-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .verse-reference {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .audio-player {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .prayers-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .prayer-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .prayer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .prayer-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #2c3e50;
+            text-align: justify;
+        }
+
+        .tasbih-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tasbih-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tasbih-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .tasbih-circle:active {
+            transform: scale(0.95);
+        }
+
+        .tasbih-count {
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            z-index: 2;
+        }
+
+        .progress-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 220px;
+            height: 220px;
+        }
+
+        .progress-ring-circle {
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 8;
+            fill: transparent;
+            r: 100;
+            cx: 110;
+            cy: 110;
+            transform: rotate(-90deg);
+            transform-origin: 110px 110px;
+            stroke-dasharray: 628;
+            stroke-dashoffset: 628;
+            transition: stroke-dashoffset 0.3s ease;
+        }
+
+        .progress-ring-progress {
+            stroke: white;
+            stroke-width: 8;
+            fill: transparent;
+            r: 100;
+            cx: 110;
+            cy: 110;
+            transform: rotate(-90deg);
+            transform-origin: 110px 110px;
+            stroke-dasharray: 628;
+            stroke-dashoffset: 628;
+            transition: stroke-dashoffset 0.3s ease;
+        }
+
+        .tasbih-instruction {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .patient-image {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+            
+            .patient-name {
+                font-size: 24px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .verse-text {
+                font-size: 20px;
+            }
+            
+            .prayer-text {
+                font-size: 16px;
+            }
+            
+            .tasbih-circle {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .tasbih-count {
+                font-size: 36px;
+            }
+            
+            .progress-ring {
+                width: 180px;
+                height: 180px;
+                top: -10px;
+                left: -10px;
+            }
+            
+            .progress-ring-circle,
+            .progress-ring-progress {
+                r: 80;
+                cx: 90;
+                cy: 90;
+                transform-origin: 90px 90px;
+                stroke-dasharray: 502;
+                stroke-dashoffset: 502;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="patient-image">
+                👤
+            </div>
+            <div class="patient-name">محمود ياسر الشمندي</div>
+            <div class="subtitle">اللهم اشفه شفاءً لا يغادر سقماً</div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content">
+            <!-- Verse Section -->
+            <div class="verse-section">
+                <div class="verse-text">
+                    ﴿وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ﴾
+                </div>
+                <div class="verse-reference">
+                    [الشعراء: 80]
+                </div>
+                <div class="audio-player">
+                    <audio controls style="width: 100%;">
+                        <source src="wa_itha_maridtu.wav" type="audio/wav">
+                        متصفحك لا يدعم تشغيل الملفات الصوتية.
+                    </audio>
+                </div>
+            </div>
+
+            <!-- Prayers Section -->
+            <div class="prayers-section">
+                <div class="section-title">الأدعية الخمسة للمريض</div>
+                
+                <div class="prayer-card">
+                    <div class="prayer-text">
+                        اللهم اشفِ عبدك محمود ياسر الشمندي، شفاءً لا يغادر سقماً، وارفع عنه البلاء، واجعل ما أصابه كفّارةً لذنوبه ورفعةً في درجاته.
+                    </div>
+                </div>
+
+                <div class="prayer-card">
+                    <div class="prayer-text">
+                        اللهم يا مَن بيده الشفاء، نسألك أن تلبس محمود ياسر الشمندي ثوب الصحة والعافية، وأن تردّ إليه عافيته خيراً مما كانت.
+                    </div>
+                </div>
+
+                <div class="prayer-card">
+                    <div class="prayer-text">
+                        اللهم اجعل مرض محمود ياسر الشمندي برداً وسلاماً عليه، وأبدله راحةً وسكينةً وفرجاً قريباً.
+                    </div>
+                </div>
+
+                <div class="prayer-card">
+                    <div class="prayer-text">
+                        اللهم لا تُرِنا في محمود ياسر الشمندي بأساً، واشفه شفاءً عاجلاً لا يُغادر سقماً، واجعل قلبه مطمئناً بذكرك.
+                    </div>
+                </div>
+
+                <div class="prayer-card">
+                    <div class="prayer-text">
+                        اللهم اجعل ألمه أجراً، ومرضه عفواً، وابتلاءه رفعةً، واشفِ محمود ياسر الشمندي بعافيتك التي لا يرام دونها، وبرحمتك التي وسعت كل شيء.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasbih Section -->
+            <div class="tasbih-section">
+                <div class="section-title">السبحة الإلكترونية</div>
+                <div class="tasbih-instruction">اضغط على الدائرة للتسبيح</div>
+                
+                <div class="tasbih-circle" id="tasbihCircle">
+                    <svg class="progress-ring">
+                        <circle class="progress-ring-circle"></circle>
+                        <circle class="progress-ring-progress" id="progressCircle"></circle>
+                    </svg>
+                    <div class="tasbih-count" id="tasbihCount">0</div>
+                </div>
+
+                <div class="completion-message" id="completionMessage">
+                    🎉 تمت المئة تسبيحة! بارك الله فيك 🎉
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            اللهم اشف مرضانا ومرضى المسلمين<br>
+            وعافهم في أبدانهم وأديانهم
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        const maxCount = 100;
+        const tasbihCircle = document.getElementById('tasbihCircle');
+        const tasbihCount = document.getElementById('tasbihCount');
+        const progressCircle = document.getElementById('progressCircle');
+        const completionMessage = document.getElementById('completionMessage');
+        
+        // Calculate circle circumference for progress
+        const radius = window.innerWidth <= 768 ? 80 : 100;
+        const circumference = 2 * Math.PI * radius;
+        
+        // Set initial progress
+        progressCircle.style.strokeDasharray = circumference;
+        progressCircle.style.strokeDashoffset = circumference;
+
+        tasbihCircle.addEventListener('click', function() {
+            if (count < maxCount) {
+                count++;
+                tasbihCount.textContent = count;
+                
+                // Update progress ring
+                const progress = count / maxCount;
+                const offset = circumference - (progress * circumference);
+                progressCircle.style.strokeDashoffset = offset;
+                
+                // Add click animation
+                tasbihCircle.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    tasbihCircle.style.transform = 'scale(1)';
+                }, 100);
+                
+                // Show completion message at 100
+                if (count === maxCount) {
+                    completionMessage.style.display = 'block';
+                    
+                    // Reset after 3 seconds
+                    setTimeout(() => {
+                        count = 0;
+                        tasbihCount.textContent = count;
+                        progressCircle.style.strokeDashoffset = circumference;
+                        completionMessage.style.display = 'none';
+                    }, 3000);
+                }
+            }
+        });
+
+        // Add touch feedback for mobile
+        tasbihCircle.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            this.style.transform = 'scale(0.95)';
+        });
+
+        tasbihCircle.addEventListener('touchend', function(e) {
+            e.preventDefault();
+            this.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>
+
